@@ -89,7 +89,7 @@ jobs:
       - name: Spell Check
         id: spellcheck-step
         if: success() || failure()
-        uses: canonical/documentation-workflows/spellcheck@main
+        uses: hloeung/documentation-workflows/spellcheck@debugging
         with:
           working-directory: ${{ inputs.working-directory }}
           install-target: ${{ inputs.install-target }}
@@ -99,7 +99,7 @@ jobs:
       - name: Inclusive Language Check
         id: woke-step
         if: success() || failure()
-        uses: canonical/documentation-workflows/inclusive-language@main
+        uses: hloeung/documentation-workflows/inclusive-language@debugging
         with:
           working-directory: ${{ inputs.working-directory }}
           install-target: ${{ inputs.install-target }}
@@ -109,7 +109,7 @@ jobs:
       - name: Link Check
         id: linkcheck-step
         if: success() || failure()
-        uses: canonical/documentation-workflows/linkcheck@main
+        uses: hloeung/documentation-workflows/linkcheck@debugging
         with:
           working-directory: ${{ inputs.working-directory }}
           install-target: ${{ inputs.install-target }}

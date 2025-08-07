@@ -23,5 +23,14 @@ inputs:
 runs:
   using: 'composite'
   steps:
-    - run: python3 $GITHUB_ACTION_PATH/linkcheck.py ${{ inputs.working-directory }} --install_target ${{ inputs.install-target }} --linkcheck_target ${{ inputs.linkcheck-target }} --makefile ${{ inputs.makefile }}
+    - run: |
+        # Debugging
+        printenv
+        host charmhub.io
+        for BACKEND_IP in $(dig +short charmhub.io); do
+            echo "Trying ${BACKEND_IP}"
+            curl -v --output /dev/null --resolve *:443:${BACKEND_IP} https://charmhub.io/canonical-is-corp-laptops-automation
+        done
+
+        python3 $GITHUB_ACTION_PATH/linkcheck.py ${{ inputs.working-directory }} --install_target ${{ inputs.install-target }} --linkcheck_target ${{ inputs.linkcheck-target }} --makefile ${{ inputs.makefile }}
       shell: bash
